@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bengkel Abadi Motor</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{
+  --petrol:#0f2e36; --yellow:#f5b700; --bg:#eceee9; --surface:#f7f8f5; --ink:#14201f; --muted:#4d5b59; --line:#c9cfc9;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#10181a;--surface:#172225;--ink:#e9ede8;--muted:#a3b0ad;--line:#2c3b3e;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#10181a;--surface:#172225;--ink:#e9ede8;--muted:#a3b0ad;--line:#2c3b3e;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;margin:0;line-height:.95;letter-spacing:.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+/* hero */
+.hero{background:var(--petrol);color:#f3f5f1;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;
+  background:repeating-linear-gradient(135deg,var(--yellow) 0 22px,var(--petrol) 22px 44px)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font:800 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-decoration:none}
+.logo span{color:var(--yellow)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-weight:500;font-size:15px}
+nav a{text-decoration:none;opacity:.85}
+nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.hero-body{padding:64px 0 96px;max-width:760px}
+.hero h1{font-size:clamp(64px,13vw,150px);font-weight:800;text-transform:uppercase}
+.hero h1 em{display:block;font-style:normal;color:var(--yellow)}
+.hero p{font-size:20px;max-width:46ch;margin:26px 0 32px;color:#d4dcd9}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 24px;font-weight:600;text-decoration:none;border:2px solid var(--yellow)}
+.btn.main{background:var(--yellow);color:#14201f}
+.btn.main:hover{background:#ffd04a}
+.btn.alt{color:#f3f5f1}
+.btn.alt:hover{background:rgba(245,183,0,.15)}
+.btn.map{border-color:var(--ink);color:var(--ink);margin-top:10px}
+.btn.map:hover{background:var(--yellow);border-color:var(--yellow);color:#14201f}
+
+section{padding:76px 0}
+h2{font-size:clamp(40px,6vw,64px);font-weight:800;text-transform:uppercase;margin-bottom:14px}
+.lead{color:var(--muted);max-width:56ch;margin:0 0 40px}
+
+/* layanan */
+.svc{border-top:2px solid var(--ink)}
+.svc div{display:grid;grid-template-columns:minmax(150px,1fr) 2fr;gap:8px 32px;padding:20px 0;border-bottom:1px solid var(--line)}
+.svc h3{font-size:30px;font-weight:600}
+.svc p{margin:0;color:var(--muted)}
+
+/* papan harga */
+.board-sec{background:var(--petrol);color:#f3f5f1}
+.board-sec .lead{color:#b9c5c2}
+.board{background:#0b2228;border:6px solid #5a4631;padding:8px 26px;max-width:720px}
+.row{display:flex;align-items:baseline;gap:10px;padding:14px 0;border-bottom:1px dashed rgba(243,245,241,.28)}
+.row:last-child{border-bottom:0}
+.row b{font-weight:500}
+.row i{flex:1;border-bottom:2px dotted rgba(243,245,241,.3);transform:translateY(-4px)}
+.row span{font:800 26px/1 "Barlow Condensed",sans-serif;color:var(--yellow);white-space:nowrap}
+.note{font-size:14px;color:#b9c5c2;margin-top:16px;max-width:60ch}
+
+/* kontak */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.hours{width:100%;border-collapse:collapse}
+.hours td{padding:10px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-weight:600}
+.today td{color:var(--ink)}
+.contact p{margin:0 0 14px}
+.contact strong{display:block;font:600 24px/1.1 "Barlow Condensed",sans-serif;margin-bottom:2px}
+footer{background:var(--petrol);color:#b9c5c2;padding:28px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media(max-width:720px){
+  nav ul{display:none}
+  .svc div{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr;gap:40px}
+  section{padding:56px 0}
+  .hero-body{padding:40px 0 80px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#">BENGKEL <span>ABADI</span> MOTOR</a>
+      <ul>
+        <li><a href="#layanan">Layanan</a></li>
+        <li><a href="#harga">Harga</a></li>
+        <li><a href="#kontak">Jam &amp; lokasi</a></li>
+      </ul>
+    </nav>
+    <div class="hero-body">
+      <h1>Bengkel Abadi <em>Motor</em></h1>
+      <p>Servis rutin, ganti oli, rem, sampai turun mesin. Dikerjakan montir berpengalaman, dengan harga yang disebutkan sebelum motor dibongkar.</p>
+      <div class="btns">
+        <a class="btn main" href="https://wa.me/6282140427861?text=Halo%20Bengkel%20Abadi%20Motor%2C%20saya%20mau%20booking%20servis." target="_blank" rel="noopener">Booking 0821-4042-7861</a>
+        <a class="btn main" href="https://wa.me/6285248275495?text=Halo%20Bengkel%20Abadi%20Motor%2C%20saya%20mau%20booking%20servis." target="_blank" rel="noopener">Booking 0852-4827-5495</a>
+        <a class="btn alt" href="#harga">Lihat daftar harga</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="layanan">
+  <div class="wrap">
+    <h2>Layanan</h2>
+    <p class="lead">Semua jenis motor harian: matic, bebek, dan sport. Bawa motor Anda, kami periksa dulu dan jelaskan apa yang perlu diganti.</p>
+    <div class="svc">
+      <div><h3>Servis berkala</h3><p>Pemeriksaan menyeluruh, setel rantai, bersihkan filter udara, dan cek kelistrikan sesuai jarak tempuh.</p></div>
+      <div><h3>Ganti oli</h3><p>Oli mesin dan oli gardan. Anda pilih merek, kami pasang dan catat tanggal penggantian berikutnya.</p></div>
+      <div><h3>Rem dan kaki-kaki</h3><p>Kampas rem, minyak rem, bearing roda, shockbreaker, dan ban.</p></div>
+      <div><h3>Kelistrikan dan aki</h3><p>Cek starter, lampu, dan pengisian. Ganti aki langsung di tempat.</p></div>
+      <div><h3>Turun mesin</h3><p>Overhaul ringan sampai besar, termasuk bore up dan ganti piston. Estimasi biaya diberikan setelah mesin dicek.</p></div>
+      <div><h3>Tambal dan ganti ban</h3><p>Tambal ban tubeless dan ban dalam, tanpa antre lama.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="harga" class="board-sec">
+  <div class="wrap">
+    <h2>Papan harga</h2>
+    <p class="lead">Harga mulai dari untuk motor matic dan bebek. Biaya pasti kami sampaikan setelah pemeriksaan.</p>
+    <div class="board" role="table" aria-label="Daftar harga servis">
+      <div class="row" role="row"><b>Servis ringan</b><i></i><span>Rp 50.000</span></div>
+      <div class="row" role="row"><b>Servis lengkap</b><i></i><span>Rp 120.000</span></div>
+      <div class="row" role="row"><b>Ganti oli mesin (jasa)</b><i></i><span>Rp 10.000</span></div>
+      <div class="row" role="row"><b>Ganti kampas rem depan</b><i></i><span>Rp 35.000</span></div>
+      <div class="row" role="row"><b>Tambal ban tubeless</b><i></i><span>Rp 15.000</span></div>
+      <div class="row" role="row"><b>Turun mesin</b><i></i><span>Rp 450.000</span></div>
+    </div>
+    <p class="note">Harga di atas adalah contoh dan belum termasuk suku cadang. Ubah sesuai tarif bengkel Anda.</p>
+  </div>
+</section>
+
+<section id="kontak">
+  <div class="wrap grid">
+    <div>
+      <h2>Jam buka</h2>
+      <table class="hours">
+        <tr><td>Senin</td><td>06.00 – 17.00</td></tr>
+        <tr><td>Selasa</td><td>06.00 – 17.00</td></tr>
+        <tr><td>Rabu</td><td>06.00 – 17.00</td></tr>
+        <tr><td>Kamis</td><td>06.00 – 17.00</td></tr>
+        <tr><td>Jumat</td><td>06.00 – 17.00</td></tr>
+        <tr><td>Sabtu</td><td>06.00 – 17.00</td></tr>
+        <tr><td>Minggu</td><td>06.00 – 17.00</td></tr>
+      </table>
+    </div>
+    <div class="contact">
+      <h2>Lokasi</h2>
+      <p><strong>Alamat</strong>Sei Hanyo, Kapuas Hulu, Kalimantan Tengah</p>
+      <p><strong>WhatsApp</strong><a href="https://wa.me/6282140427861" target="_blank" rel="noopener">0821-4042-7861</a><br><a href="https://wa.me/6285248275495" target="_blank" rel="noopener">0852-4827-5495</a></p>
+      <a class="btn main" href="https://wa.me/6282140427861?text=Halo%20Bengkel%20Abadi%20Motor%2C%20saya%20mau%20booking%20servis." target="_blank" rel="noopener">Booking 0821-4042-7861</a>
+      <a class="btn main" style="margin-top:10px" href="https://wa.me/6285248275495?text=Halo%20Bengkel%20Abadi%20Motor%2C%20saya%20mau%20booking%20servis." target="_blank" rel="noopener">Booking 0852-4827-5495</a>
+      <a class="btn map" href="https://www.google.com/maps/search/?api=1&query=Bengkel+Abadi+Motor+Sei+Hanyo+Kapuas+Hulu+Kalimantan+Tengah" target="_blank" rel="noopener">Buka lokasi di Google Maps</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Bengkel Abadi Motor</span>
+    <span>Servis jujur, kerja rapi.</span>
+  </div>
+</footer>
+</body>
+  </html>
